@@ -74,3 +74,6 @@ web/backend/dist/*
 .claude/
 
 docker/data
+
+# Local VPS planning notes (not for the public fork)
+vps-reinstall-checklist.md
