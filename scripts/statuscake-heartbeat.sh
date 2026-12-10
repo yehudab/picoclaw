@@ -54,7 +54,11 @@ fi
 #     came from a benign race with whatsmeow's auto-reconnect ("websocket is
 #     already connected"), which kept the heartbeat withheld forever. 3b covers
 #     real reconnect failures.
-WA_ERR_LOOKBACK="60m"
+#     Lookback is short (10m) so a transient error that whatsmeow recovers from
+#     within seconds stays inside StatusCake's ~15m grace period instead of
+#     withholding pings for an hour (false DOWN 2026-12-09). Sustained outages
+#     are caught by 3b's positive "WhatsApp alive" check.
+WA_ERR_LOOKBACK="10m"
 if docker logs --since "$WA_ERR_LOOKBACK" picoclaw-gateway 2>&1 | grep -aqE 'WhatsApp ERROR|Client outdated|WhatsApp logged out|invalid use of deleted device'; then
 	log "DOWN: WhatsApp error in container log within $WA_ERR_LOOKBACK (heartbeat withheld)"
 	exit 0
