@@ -30,6 +30,10 @@ services:
     restart: unless-stopped
     profiles:
       - gateway
+    # Listen on all interfaces *inside* the container so the cloudflared
+    # container can reach it over botnet. No host port is published.
+    environment:
+      - PICOCLAW_GATEWAY_HOST=0.0.0.0
     # Health server binds IPv4 127.0.0.1; container's localhost resolves to ::1 (IPv6),
     # so the image's default `localhost` healthcheck fails. Use 127.0.0.1 explicitly.
     healthcheck:
@@ -81,6 +85,31 @@ services:
     volumes:
       - scorer-data:/data
       - ./data/solver-images:/app/solver-images
+    networks:
+      - botnet
+
+  # ─────────────────────────────────────────────
+  # Cloudflare Tunnel: public HTTPS entry for the Muse voice webhook.
+  # Outbound-only, no open ports on the VPS. Routing (hostname, path
+  # ^/webhook/whatsapp/voice$ -> http://picoclaw-gateway:18790) is set in
+  # the Cloudflare dashboard. Token: TUNNEL_TOKEN=... in data/cloudflared.env
+  # ─────────────────────────────────────────────
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    profiles:
+      - gateway
+    command: tunnel --no-autoupdate run
+    env_file:
+      - ./data/cloudflared.env
+    depends_on:
+      - picoclaw-gateway
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - botnet
 

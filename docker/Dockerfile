@@ -20,7 +20,8 @@ RUN make build
 # ============================================================
 FROM alpine:3.24
 
-RUN apk add --no-cache ca-certificates tzdata curl
+# ffmpeg (with libopus) converts webhook audio into WhatsApp voice notes.
+RUN apk add --no-cache ca-certificates tzdata curl ffmpeg
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
