@@ -1,7 +1,7 @@
 # ============================================================
 # Stage 1: Build the picoclaw binary
 # ============================================================
-FROM golang:1.27.3-alpine3.24 AS builder
+FROM golang:1.27.5-alpine3.24 AS builder
 
 RUN apk add --no-cache git make
 
