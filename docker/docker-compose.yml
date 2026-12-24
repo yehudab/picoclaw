@@ -91,8 +91,9 @@ services:
   # ─────────────────────────────────────────────
   # Cloudflare Tunnel: public HTTPS entry for the Muse voice webhook.
   # Outbound-only, no open ports on the VPS. Routing (hostname, path
-  # ^/webhook/whatsapp/voice$ -> http://picoclaw-gateway:18790) is set in
-  # the Cloudflare dashboard. Token: TUNNEL_TOKEN=... in data/cloudflared.env
+  # webhook/whatsapp/voice -> http://picoclaw-gateway:18790) is set in
+  # the Cloudflare dashboard. Token: TUNNEL_TOKEN=... in docker/cloudflared.env (kept out of
+  # data/, which is mounted into the picoclaw container)
   # ─────────────────────────────────────────────
   cloudflared:
     image: cloudflare/cloudflared:latest
@@ -102,7 +103,7 @@ services:
       - gateway
     command: tunnel --no-autoupdate run
     env_file:
-      - ./data/cloudflared.env
+      - ./cloudflared.env
     depends_on:
       - picoclaw-gateway
     logging:
