@@ -340,6 +340,12 @@ type WhatsAppConfig struct {
 	AllowFrom          FlexibleStringSlice `json:"allow_from"              yaml:"-" env:"PICOCLAW_CHANNELS_WHATSAPP_ALLOW_FROM"`
 	GroupTrigger       GroupTriggerConfig  `json:"group_trigger,omitempty" yaml:"-"`
 	ReasoningChannelID string              `json:"reasoning_channel_id"    yaml:"-" env:"PICOCLAW_CHANNELS_WHATSAPP_REASONING_CHANNEL_ID"`
+	// VoiceWebhookToken enables POST /webhook/whatsapp/voice (native channel
+	// only) and is the bearer token callers must present. Empty = disabled.
+	VoiceWebhookToken string `json:"voice_webhook_token,omitempty" yaml:"-" env:"PICOCLAW_CHANNELS_WHATSAPP_VOICE_WEBHOOK_TOKEN"`
+	// VoiceWebhookTo lists the chats the voice webhook may send to (phone
+	// numbers or JIDs). The first entry is the default recipient.
+	VoiceWebhookTo FlexibleStringSlice `json:"voice_webhook_to,omitempty" yaml:"-" env:"PICOCLAW_CHANNELS_WHATSAPP_VOICE_WEBHOOK_TO"`
 }
 
 type TelegramConfig struct {

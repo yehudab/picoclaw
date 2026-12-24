@@ -77,3 +77,6 @@ docker/data
 
 # Local VPS planning notes (not for the public fork)
 vps-reinstall-checklist.md
+
+# Cloudflare Tunnel token (secret)
+docker/cloudflared.env
